@@ -64,6 +64,23 @@ const BRANDS = [
       'K25 - Batu Pahat':  'K25 - Batu Pahat',
     },
   },
+  {
+    name: 'Hemei',
+    spreadsheetId: '1ZyD1OlOKV1BuczBYOaREcNPT45m2DMHgoMDnADtZYV0', // Hemei Ads Data
+    targetTab: 'Target Summary',   // used once a Target Summary tab is added
+    tabs: {
+      'Cheras':        'Cheras',
+      'SeriKembangan': 'Seri Kembangan',
+      'Selayang':      'Ninso Selayang',
+      'Klang':         'Klang',
+      'SriDamansara':  'Sri Damansara',
+      'Ipoh':          'Ipoh',
+      'Iskandar':      'JB - Amansari',
+      'Stulang':       'JB - Stulang',
+      'ShahAlam':      'Shah Alam',
+      'Kuchai':        'Kuchai Lama',
+    },
+  },
   { name: 'Kingston Hotels', spreadsheetId: '', tabs: {} },
   { name: 'Swing & Pillow',  spreadsheetId: '', tabs: {} },
   { name: 'Lilla Resort',    spreadsheetId: '', tabs: {} },
@@ -284,7 +301,7 @@ const TARGET_HEADERS = {
 
 function readTargets_(ss, brand, out, tz) {
   const sh = ss.getSheetByName(brand.targetTab);
-  if (!sh) { out.errors.push(brand.name + ': tab "' + brand.targetTab + '" not found'); return; }
+  if (!sh) return; // no Target Summary tab yet: skip quietly
   const values = sh.getDataRange().getValues();
   let col = null;
   for (let r = 0; r < values.length; r++) {
